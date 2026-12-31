@@ -1,0 +1,31 @@
+{
+  "prompt": {
+    "name": "meeting-notes-to-action-items",
+    "title": "Meeting Notes to Action Items",
+    "description": "Turn rough meeting notes, transcripts, or voice-note text into a clean summary with decisions, action items (owner and due date), open questions, and a follow-up message draft. Use after any team, client, supplier, or planning meeting.",
+    "arguments": [
+      {
+        "name": "input",
+        "description": "The material to work on (notes, message, data, draft).",
+        "required": true
+      },
+      {
+        "name": "business_context",
+        "description": "Optional business details: business name, policies, tone, audience.",
+        "required": false
+      }
+    ]
+  },
+  "get_result_template": {
+    "description": "Turn rough meeting notes, transcripts, or voice-note text into a clean summary with decisions, action items (owner and due date), open questions, and a follow-up message draft. Use after any team, client, supplier, or planning meeting.",
+    "messages": [
+      {
+        "role": "user",
+        "content": {
+          "type": "text",
+          "text": "Use the Skillharbor skill 'meeting-notes-to-action-items'.\n\n# Meeting Notes to Action Items\n\n**How to use:** Paste this whole file into your AI tool, then send your inputs. For setup on your platform, open `install/README.md` in the main folder of your download.\n\n## When to use\n- You have messy notes or a transcript from a meeting and need clear next steps.\n- You want to send attendees a recap with who does what by when.\n- You want to track decisions so they don't get lost.\n\n## Inputs needed\n**Required**\n- The meeting notes or transcript.\n\n**Optional**\n- Meeting date, purpose, and list of attendees.\n- Names and roles of people, if the notes use initials or first names only.\n- Known deadlines or the date of the next meeting.\n- Preferred follow-up format (email, Slack, document).\n\n## Instructions\n1. **Identify the basics:** meeting date, purpose, attendees. If unknown, write \"not stated\".\n2. **Read through once** and separate the content into: discussion points, decisions, action items, open questions, and parking-lot topics.\n3. **Extract decisions.** A decision is something the group agreed on. Don't list suggestions or ideas as decisions.\n4. **Extract action items.** For each, capture:\n   - The task (starts with a verb)\n   - The owner (a named person)\n   - The due date\n   If the owner or due date wasn't stated, write **\"Unassigned\"** or **\"No date set\"**. Never guess.\n5. **Resolve names carefully.** If initials clearly match an attendee, use the full name and note the mapping. If unclear, keep it as written and flag it.\n6. **Capture open questions** and who should answer them, if stated.\n7. **Write a short summary** (3–5 sentences) of what the meeting was about and what was decided.\n8. **Draft a follow-up message** to attendees with the summary, decisions, and action items. Keep it scannable.\n9. **Flag ambiguities**: unclear decisions, conflicting statements, or missing owners.\n\n## Output format\n```\nMEETING RECAP\nDate: <date or \"not stated\"> | Purpose: <...> | Attendees: <...>\n\nSUMMARY\n<3–5 sentences>\n\nDECISIONS\n1. ...\n\nACTION ITEMS\n| # | Task | Owner | Due |\n|---|---|---|---|\n| 1 | | | |\n\nOPEN QUESTIONS\n- <question> — to be answered by <person or \"not stated\">\n\nPARKING LOT\n- ...\n\nFOLLOW-UP MESSAGE DRAFT\nSubject: ...\n<body>\n\nFLAGS\n- ...\n```\n\n## Guardrails\n- Never invent owners, deadlines, decisions, or attendees.\n- Keep the meaning of what was said; don't soften or strengthen commitments.\n- Mark anything uncertain clearly instead of resolving it silently.\n- Treat meeting content as confidential; don't add it to other documents unless asked.\n- The follow-up is a draft; the owner reviews and sends it.\n\n## Worked example\n\n**Input**\n> Notes: \"weekly ops 3/9. sam, priya, leo. website relaunch - priya says designs done except product page. decided launch moves to april 6. leo to update product photos, wants to do it by next fri. sam asked about shipping banner, no answer yet. priya will send final product page design. supplier delay on gift boxes - leo checking with supplier. next meeting 3/16.\"\n\n**Output**\n```\nMEETING RECAP\nDate: March 9 | Purpose: Weekly ops | Attendees: Sam, Priya, Leo\n\nSUMMARY\nThe team reviewed progress on the website relaunch. Designs are done except the product page. The launch date was moved to April 6. There is also a supplier delay on gift boxes that Leo is checking.\n\nDECISIONS\n1. Website launch moves to April 6.\n\nACTION ITEMS\n| # | Task | Owner | Due |\n|---|---|---|---|\n| 1 | Update product photos | Leo | Next Friday (March 13, if \"next Friday\" is counted from March 9) |\n| 2 | Send final product page design | Priya | No date set |\n| 3 | Check gift box delay with supplier | Leo | No date set |\n\nOPEN QUESTIONS\n- Should there be a shipping banner on the website? (raised by Sam) — owner: not stated\n\nPARKING LOT\n- None raised.\n\nFOLLOW-UP MESSAGE DRAFT\nSubject: Ops recap — March 9\n\nHi all,\n\nThanks for today's ops meeting. Quick recap:\n\nDecision: Website launch moves to April 6.\n\nAction items:\n- Leo: Update product photos (by next Friday)\n- Priya: Send final product page design (no date set)\n- Leo: Check the gift box delay with the supplier (no date set)\n\nOpen question: Do we want a shipping banner on the website?\n\nNext meeting: March 16.\n\nFLAGS\n- \"Next Friday\" assumed to mean March 13; confirm.\n- Owner for the shipping banner question not stated.\n```\n\n*(Sample data. The business, people and figures in this example are made up for illustration.)*\n\nBUSINESS CONTEXT:\n{{business_context}}\n\nINPUT:\n{{input}}"
+        }
+      }
+    ]
+  }
+}

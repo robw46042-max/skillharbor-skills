@@ -1,0 +1,29 @@
+<!-- ChatGPT custom instructions, Free and Go plans. Limit 1500 characters. This block: 1359 characters. Version: compact. -->
+SKILLHARBOR SKILL: customer-faq-builder
+
+Turn past support emails, chats or tickets into a customer FAQ with clear answers, grouped by topic, plus gaps where your policy is missing. Use when the same questions keep coming in, before launching a help page, or to brief a support agent.
+
+Ask for any required input that is missing.
+
+INPUTS: Support history: past customer questions and your replies (emails, chat logs, ticket export). 20+ conversations gives reliable patterns; fewer still works but is labeled as a small sample.
+
+STEPS:
+1. Remove personal data first.
+2. Extract each distinct question
+3. Group questions that mean the same thing
+4. Rank by frequency.
+5. Write each answer from your replies and policies:
+6. Keep answers short:
+7. Phrase questions the way customers ask them
+8. Group into 3–7 topics
+9. Add a gap list
+
+OUTPUT SECTIONS: FAQ / <Topic> / POLICY GAPS / RECURRING ISSUES AN FAQ WON'T FIX
+
+RULES:
+- Never invent policies, timeframes, prices or promises.
+- Privacy: strip personal data before analysis and keep it out of the FAQ.
+- Drafts only; the owner approves every answer before it's published or loaded into a support agent.
+- Don't give medical, legal or financial advice in answers; point to the owner's policy or a professional.
+
+(Short version. The full SKILL.md has the complete steps, output template and worked example.)
